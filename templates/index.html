@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="intro">
+  <p>I'm a developer who loves clear, practical examples. This page is a compact demo of
+  Python fundamentals you’ll touch in web development: <strong>object types & data structures</strong>,
+  <strong>decorators</strong>, <strong>custom classes</strong>, and <strong>generators</strong>.</p>
+</section>
+
+<hr />
+
+<section>
+  <h2>Object Types & Data Structures</h2>
+  <p>Core types show up everywhere: JSON bodies (dict/list), query params (lists), sets for uniqueness, etc.</p>
+
+  <div class="grid">
+    <div>
+      <h3>Live values (from <code>app.py</code>)</h3>
+      <ul class="kv">
+        <li><span>int</span><code>{{ types_demo.int }}</code></li>
+        <li><span>float</span><code>{{ types_demo.float }}</code></li>
+        <li><span>str</span><code>{{ types_demo.string }}</code></li>
+        <li><span>list</span><code>{{ types_demo.list }}</code></li>
+        <li><span>tuple</span><code>{{ types_demo.tuple }}</code></li>
+        <li><span>set (unique)</span><code>{{ types_demo.set }}</code></li>
+        <li><span>dict</span><code>{{ types_demo.dict }}</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Code</h3>
+      {% raw %}
+      <pre><code class="code">
+sample_list = [1, 2, 2, 3, 4, 4]
+unique = set(sample_list)              # {1, 2, 3, 4}
+
+sample_tuple = ("py", "web", 3)        # immutable
+sample_dict = {"framework": "Flask", "year": 2025}
+
+# Typical JSON-in/dict-out in web APIs
+# data = request.get_json()            # Flask -> dict/list
+# return jsonify({"ok": True})
+      </code></pre>
+      {% endraw %}
+    </div>
+  </div>
+</section>
+
+<hr />
+
+<section>
+  <h2>Decorators</h2>
+  <p>Decorators wrap behavior (think: auth checks, logging). They’re why Django’s
+     <code>@login_required</code> or Flask’s hooks feel so clean.</p>
+
+  <div class="grid">
+    <div>
+      <h3>Result</h3>
+      <p><code>greet("world")</code> → <strong>{{ greeting }}</strong></p>
+    </div>
+    <div>
+      <h3>Code</h3>
+      {% raw %}
+      <pre><code class="code">
+def shout(func):
+    def wrapper(*args, **kwargs):
+        return func(*args, **kwargs).upper()
+    return wrapper
+
+@shout
+def greet(name):
+    return f"hello, {name}"
+      </code></pre>
+      {% endraw %}
+    </div>
+  </div>
+</section>
+
+<hr />
+
+<section>
+  <h2>Custom Classes</h2>
+  <p>Encapsulate state + behavior. Properties are great for derived values.</p>
+
+  <div class="grid">
+    <div>
+        <h3>Result</h3>
+        <p>{{ proj.name }} — <strong>{{ proj.title }}</strong></p>
+        <p>Languages: <code>{{ proj.languages | join(', ') }}</code></p>
+        <p>{{ skills_python }}</p>
+        <ul>
+          {% for pr in projects %}
+            <li>
+              <strong>{{ pr.description }}</strong><br>
+              Stack: {{ pr.stack | join(' · ') }}<br>
+              GitHub: <a href="{{ pr.github }}" target="_blank" rel="noreferrer">{{ pr.github }}</a>
+            </li>
+          {% else %}
+            <li>No projects yet.</li>
+          {% endfor %}
+        </ul>
+    </div>
+    <div>
+
+      <h3>Code</h3>
+      {% raw %}
+        <pre><code class="code">
+class Projects:
+    languages = ('python','php','react','html','css','js')
+
+    def __init__(self, name, title):
+        self.name = name
+        self.title = title
+        self._projects = []          # store many projects
+        self.github = None           # optional "current" project fields
+        self.stack = None
+        self.description = None
+
+    def skills(self, language=None):
+        if language:
+            if language in self.languages:
+                return f"I am knowledgeable in {language}"
+            return ("language not found in tuple. Here are the languages "
+                    f"I'm experienced in {self.languages}")
+        # no argument → show all
+        return self.languages
+
+    def add_project(self, github, stack, description):
+        item = {"github": github, "stack": tuple(stack), "description": description}
+        self._projects.append(item)
+        # (optional) also set as "current" project
+        self.github, self.stack, self.description = github, tuple(stack), description
+        return item
+
+    def all_projects(self):
+        return list(self._projects)
+
+    def remove_project(self, github):
+        self._projects = [p for p in self._projects if p["github"] != github]
+        return list(self._projects)
+        </code></pre>
+      {% endraw %}
+    </div>
+  </div>
+</section>
+
+<hr />
+
+<section>
+  <h2>Generators</h2>
+  <p>Generators are lazy iterators — perfect for streaming and big data. Think
+     <em>“produce on demand”</em>.</p>
+
+  <div class="grid">
+    <div>
+      <h3>Results</h3>
+      <p><code>list(countdown(5))</code> → <strong>{{ cd }}</strong></p>
+      <p><code>(n*n for n in range(5))</code> → <strong>{{ squares_list }}</strong></p>
+    </div>
+    <div>
+      <h3>Code</h3>
+      {% raw %}
+      <pre><code class="code">
+def countdown(n):
+    while n > 0:
+        yield n
+        n -= 1
+
+# Generator expression
+squares = (n * n for n in range(5))
+      </code></pre>
+      {% endraw %}
+    </div>
+  </div>
+</section>
+
+<hr />
+
+<section class="cta">
+  <p>If you’re building something, I’d love to chat. <a href="mailto:you@example.com">Email me</a>.</p>
+</section>
+
+{% endblock %}

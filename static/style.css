@@ -1,0 +1,42 @@
+:root {
+  --bg: #0b0c10;
+  --panel: #111218;
+  --text: #e6e6e6;
+  --muted: #a6adbb;
+  --accent: #82d1ff;
+  --code-bg: #0f1117;
+  --border: #1b1f2a;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial; }
+
+.container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+.site-header { padding: 56px 0 24px; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, rgba(255,255,255,0.04), transparent 60%); }
+.identity h1 { margin: 0; font-size: 42px; letter-spacing: -0.02em; }
+.subtitle { color: var(--muted); margin: 6px 0 14px; }
+.links a { display: inline-block; margin-right: 14px; text-decoration: none; color: var(--accent); }
+.links a:hover { text-decoration: underline; }
+
+.content { padding: 28px 0 60px; }
+.intro { color: var(--muted); }
+
+h2 { font-size: 26px; margin: 20px 0 10px; }
+h3 { font-size: 18px; margin: 14px 0 8px; color: var(--muted); }
+
+.grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 10px; }
+@media (min-width: 840px) { .grid { grid-template-columns: 1fr 1fr; } }
+
+.kv { list-style: none; padding: 0; margin: 0; }
+.kv li { display: grid; grid-template-columns: 160px 1fr; gap: 10px; padding: 8px 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; }
+.kv li span { color: var(--muted); }
+.kv code { color: var(--text); }
+
+.code { display: block; background: var(--code-bg); color: #d6deeb; padding: 14px; border-radius: 12px; border: 1px solid var(--border); overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+
+hr { border: 0; border-top: 1px solid var(--border); margin: 28px 0; }
+
+.cta a { color: var(--accent); text-decoration: none; }
+.cta a:hover { text-decoration: underline; }
+
+.footer { color: var(--muted); padding-bottom: 40px; }
